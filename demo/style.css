@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: 93%;
+  max-width: 1440px;
+  background: #181919;
+  color: #f2f5f6;
+  font: 14px Arial;
+}
+header,
+.bar,
+nav,
+#compare {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid #555;
+}
+h1 {
+  margin: 0;
+  letter-spacing: -1px;
+}
+em {
+  font-style: normal;
+  color: #ff9a47;
+}
+span,
+small,
+.bar,
+nav {
+  font: 12px monospace;
+  color: #bfc5c8;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 4%;
+  padding: 20px 0;
+}
+.bar {
+  padding: 10px 0;
+}
+aside .bar {
+  border-top: 1px solid #464747;
+}
+#scene {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #101010;
+  cursor: crosshair;
+  touch-action: none;
+}
+button,
+label,
+select {
+  cursor: pointer;
+}
+input[type="file"] {
+  display: none;
+}
+input {
+  accent-color: #f49548;
+}
+button,
+select,
+label:not(:has(input[type="checkbox"])) {
+  color: #eee;
+  background: #2e3030;
+  border: 1px solid #555;
+  font: 13px monospace;
+  padding: 10px;
+}
+button:hover,
+label:hover,
+button[aria-current="true"] {
+  border-color: #ffa24c;
+  color: #ffae67;
+}
+.hot {
+  background: #ff9a47 !important;
+  color: #181919 !important;
+  font-weight: bold !important;
+}
+#compare {
+  margin: 12px 0;
+}
+#compare button {
+  width: 30%;
+  padding: 4px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+button canvas {
+  width: 100%;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  background: #111;
+  margin-bottom: 6px;
+}
+aside > button {
+  width: 100%;
+  margin: 4px 0;
+}
+nav {
+  justify-content: start;
+}
+nav button {
+  width: 105px;
+  padding: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+nav canvas {
+  height: 67px;
+}
+p {
+  line-height: 1.5;
+  color: #ccc;
+}
+#state,
+b {
+  color: #fcab62;
+  overflow-wrap: anywhere;
+}
+select {
+  max-width: 190px;
+}
+section {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  main {
+    display: block;
+  }
+  aside {
+    margin-top: 22px;
+  }
+  header span {
+    display: none;
+  }
+  header {
+    gap: 10px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+}
+
+#origin-note {
+  display: block;
+  margin: 2rem 0 1.5rem;
+  border-top: 1px solid currentColor;
+  padding: 0.9rem 0;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  line-height: 1.55;
+  text-transform: none;
+  color: inherit;
+}

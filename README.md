@@ -1,54 +1,53 @@
-# Object detection and image processing with AWS Lambda
-This example illustrates how object detection and image manipulation can be implemented using Python on AWS Lambda. The code takes an image, uses Tensorflow to detect any humans, and crops the image so that the human is in the middle of the picture.
+# Find & Center
 
-![Sample Image](https://github.com/iskornienko/find-and-center-with-lambda/blob/master/sample_image.png?raw=true)
+Frame a rider and their equipment together, compare other crops and export a contact sheet’s worth of JPEGs.
 
+**[▶ Open the crop studio](https://iskornienko.github.io/find-and-center-with-lambda/)** · [Still preview](preview.png)
 
-### Prepare Lambda Function
-1. Go to the AWS Lambda console and create a new Lambda function
-2. Set the memory of the Lambda function to 3gig and timeout to 1min
-3. Pull in the lambda function code locally or use Cloud9 to edit it (my preference due to the various helper features)
-4. Create a directory that will store the various third party libraries and step in to it
-```
-mkdir vendor
-cd vendor
-```
-5. Pull in version 1.4 of Tensorflow for Object Detection and Pillow for image manipulation
-```
-pip install --upgrade --ignore-installed --no-cache-dir https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.4.0-cp27-none-linux_x86_64.whl -t .
-touch google/__init__.py
-pip install Pillow -t .
-```
-6. Delete libraries that Tensorflow does not need. This is necessary due to size restrictions imposed on Lambda functions by AWS.
-```
-rm -r bleach
-rm -r concurrent
-rm -r external
-rm -r html5lib
-rm -r markdown
-rm -r werkzeug
-rm -r tensorboard
-find . -name "*.so" | xargs strip
-find . -type f -name "*.pyc" -delete
-```
-7. Copy the object_detection folder in to your project & replace lambda_function.py with the lambda_function.py from this repo
-```
-cd ..
-git clone https://github.com/iskornienko/find-and-center-with-lambda.git
-mv find-and-center-with-lambda/vendor/object_detection vendor/
-rm lambda_function.py 
-mv find-and-center-with-lambda/lambda_function.py .
+[![A snowboard photograph reframed across aspect ratios and compared with a centered crop.](preview.gif)](https://iskornienko.github.io/find-and-center-with-lambda/)
+
+> **Just for fun** · I created this repo on October 21, 2018, before I used generative AI. I gave it a quick AI-assisted cleanup for fun, without checking whether the idea is still relevant or useful. Treat it as a playground.
+
+Try the snowboard example. Switch to 9∶16, compare group, single and center previews, then drag the frame. Add several photos to run detection locally. The aspect ratio applies to the collection. Focus, zoom and manual framing stay with each image.
+
+## Run locally
+
+Use Node 22.12+ and npm. From the repository root run
+
+```sh
+npm ci
+npm start
 ```
 
-### Prepare S3 Bucket
-1. Create a new S3 bucket
-2. Create folders input_images, output_images, and model in the bucket
-3. Download http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_2017_11_17.tar.gz, unzip it, and upload frozen_inference_graph.pb in to the model folder on s3
-4. Go back to the Lambda console and open the function you created
-5. In the 'Designer' section, select S3, and scroll down to the Configure trigger section
-6. Select the bucket you created in step 1
-7. Leave the Event type as object created
-8. For the Prefix enter 'input_images'
-9. for the Suffic enter 'jpeg'
-10. Click Add and then Save in the top right
-11. Replace 'mlstuff7631' in lambda_function.py with the name of your S3 bucket
+Open [localhost on port 4173](http://127.0.0.1:4173).
+
+### Follow a decision
+
+1. [Detection](src/detect.js) runs EfficientDet Lite0 with MediaPipe in the browser. The first build downloads [the pinned model](model.js) and verifies its SHA-256. The example uses hand-labelled [boxes](examples/snow.json). For manual operation or saved detections without a model download, run `SKIP_MODEL=1 npm start`.
+2. [Grouping](src/group.js) ranks area × confidence with a 5× person preference. Nearby people and sports gear join the anchor when the gap between boxes is below 55% of its longest side. Select a different anchor to override the ranking.
+3. [Geometry](src/crop.js) fits the group with 35% extra space, clamps to the image and compares with a single-subject crop and the largest centered rectangle. The reported percentage is the unweighted mean fraction of each selected box retained. Overlapping boxes count individually.
+4. [Rendering](src/render.js) draws the overlays separately from exported pixels. ZIPs contain numbered JPEGs and ordered decisions with source dimensions, detections, selected subjects, candidate frames, retention and final crop. Pixel coordinates start at the top left. Load a decision JSON or a list of `{x,y,w,h,label,score}` boxes for the same oriented image.
+
+### Reproduce the evaluation
+
+Run `node examples/evaluate.js` to compare 9∶16 frames on four saved layouts. Import `compose({width,height,boxes,ratio})` for a Node service or Lambda handler. For direct Lambda invocation, deploy the src folder with package.json and select src/lambda.handler. Pass the same object as the event. This optional adapter returns geometry only. No AWS account is required for the studio.
+
+| Layout | Group | Single | Center |
+|---|---:|---:|---:|
+| Snowboard | 100% | 97% | 100% |
+| Sideline ball | 100% | 50% | 50% |
+| Wide crowd | 50% | 45% | 50% |
+| No detection | — | — | — |
+
+These are geometry checks on labelled and synthetic cases. They do not measure model accuracy or artistic preference. A tight vertical frame cannot cover the crowd. A distant ball may be missed. No boxes gives a centered fallback. Large batches retain decoded images in browser memory. JPEG exports omit EXIF.
+
+## Verify and publish
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The suite builds `dist/`, checks core behavior and runs Chromium against the built application. Use `CAPTURE=1 npm test` to refresh the still preview. Pull requests run verification. The published demo uses the static build on `gh-pages`. To switch to automatic deployment on default-branch updates, select GitHub Actions as the Pages source and run the experience workflow.
+
+[Earlier implementation · Python Lambda handler and vendor snapshot](https://github.com/iskornienko/find-and-center-with-lambda/tree/04567c5f6259921b40af3d6cc2266baca316d149) · Original code is covered by [MIT](LICENSE). The original photo is included for demonstration. Model and MediaPipe assets retain their upstream terms.

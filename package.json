@@ -1,0 +1,18 @@
+{
+  "name": "find-and-center-with-lambda-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node build.js --serve",
+    "build": "node build.js",
+    "test": "npm run build && node --test tests/*.test.js && node tests/browser.js"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "fflate": "0.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.61.1"
+  }
+}

@@ -2,9 +2,11 @@
 
 Frame a rider and their equipment together, compare other crops and export a contact sheet’s worth of JPEGs.
 
-**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
+**[▶ Open the crop studio](https://iskornienko.github.io/find-and-center-with-lambda/)** · [Still preview](preview.png)
 
-![Find & Center running in Chromium](preview.png)
+[![A snowboard photograph reframed across aspect ratios and compared with a centered crop.](preview.gif)](https://iskornienko.github.io/find-and-center-with-lambda/)
+
+**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
 
 Try the snowboard example. Switch to 9∶16, compare group, single and center previews, then drag the frame. Add several photos to run detection locally. The aspect ratio applies to the collection. Focus, zoom and manual framing stay with each image.
 
@@ -17,7 +19,7 @@ npm ci
 npm start
 ```
 
-Open [localhost on port 4173](http://127.0.0.1:4173). The static build also works at the [Pages address](https://iskornienko.github.io/find-and-center-with-lambda/) once the deployment workflow is enabled and has run.
+Open [localhost on port 4173](http://127.0.0.1:4173).
 
 ### Follow a decision
 
@@ -46,6 +48,6 @@ npx playwright install chromium
 npm test
 ```
 
-The suite builds `dist/`, checks core behavior and runs Chromium against the built application. Use `CAPTURE=1 npm test` to refresh the preview. Pull requests run verification. For deployment, choose GitHub Actions as the Pages source and run the experience workflow on the default branch.
+The suite builds `dist/`, checks core behavior and runs Chromium against the built application. Use `CAPTURE=1 npm test` to refresh the still preview. Pull requests run verification. The published demo uses the static build on `gh-pages`. To switch to automatic deployment on default-branch updates, select GitHub Actions as the Pages source and run the experience workflow.
 
 [Earlier implementation · Python Lambda handler and vendor snapshot](https://github.com/iskornienko/find-and-center-with-lambda/tree/04567c5f6259921b40af3d6cc2266baca316d149) · Original code is covered by [MIT](LICENSE). The original photo is included for demonstration. Model and MediaPipe assets retain their upstream terms.

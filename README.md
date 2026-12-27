@@ -2,6 +2,8 @@
 
 Frame a rider and their equipment together, compare other crops and export a contact sheet’s worth of JPEGs.
 
+**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
+
 ![Find & Center running in Chromium](preview.png)
 
 Try the snowboard example. Switch to 9∶16, compare group, single and center previews, then drag the frame. Add several photos to run detection locally. The aspect ratio applies to the collection. Focus, zoom and manual framing stay with each image.

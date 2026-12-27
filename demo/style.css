@@ -6,7 +6,7 @@ body {
   width: 93%;
   max-width: 1440px;
   background: #181919;
-  color: #ebece6;
+  color: #f2f5f6;
   font: 14px Arial;
 }
 header,
@@ -36,7 +36,7 @@ small,
 .bar,
 nav {
   font: 12px monospace;
-  color: #c7c6be;
+  color: #bfc5c8;
 }
 main {
   display: grid;

@@ -6,7 +6,7 @@ Frame a rider and their equipment together, compare other crops and export a con
 
 [![A snowboard photograph reframed across aspect ratios and compared with a centered crop.](preview.gif)](https://iskornienko.github.io/find-and-center-with-lambda/)
 
-**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
+> **Just for fun** · I created this repo on October 21, 2018, before I used generative AI. I gave it a quick AI-assisted cleanup for fun, without checking whether the idea is still relevant or useful. Treat it as a playground.
 
 Try the snowboard example. Switch to 9∶16, compare group, single and center previews, then drag the frame. Add several photos to run detection locally. The aspect ratio applies to the collection. Focus, zoom and manual framing stay with each image.
 
